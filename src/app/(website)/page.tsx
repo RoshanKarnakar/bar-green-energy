@@ -43,7 +43,7 @@ export default function HomePage() {
 
   return (
 
-    <div className="min-h-screen flex flex-col" data-stitch-vh="min-h-screen===min-h-screen">
+    <div className="-mt-[78px] min-h-screen flex flex-col" data-stitch-vh="min-h-screen===min-h-screen">
 
       
 
