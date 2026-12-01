@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 @theme {
@@ -49,12 +49,12 @@
   --color-dark-on-surface-variant: #C8C6C5;
   --color-dark-outline: #787776;
   --color-dark-outline-variant: #303030;
-  --font-display: "Space Grotesk", sans-serif;
-  --font-headline: "Space Grotesk", sans-serif;
+  --font-display: "Geist", sans-serif;
+  --font-headline: "Geist", sans-serif;
   --font-title: "Geist", sans-serif;
   --font-body: "Geist", sans-serif;
   --font-label: "Geist", sans-serif;
-  --font-mono: "Geist Mono", monospace;
+  --font-mono: "Geist", sans-serif;
   --text-display-lg: 56px;
   --text-display-lg--line-height: 62px;
   --text-display-lg-mobile: 32px;

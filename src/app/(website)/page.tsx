@@ -2,108 +2,168 @@
 import Link from "next/link";
 import { SymbolIcon } from "@/components/ui/symbol-icon";
 import { ProductCards, PublicContactDetails, FooterProductLinks } from "@/components/public/public-data";
-import { usePathname } from "next/navigation";
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
 export default function HomePage() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const pathname = usePathname();
 
+  // SLIDER DATA
+  const slides = [
+    {
+      image: "/images/slider/red-stella.jpg",
+      title: "Drive a Brighter Tomorrow",
+      description:
+        "Practical, confident electric scooters built for today's commute and a cleaner tomorrow.",
+    },
+    {
+      image: "/images/slider/blue-e24.jpg",
+      title: "Move Smart. Move Electric.",
+      description:
+        "Designed for young riders who want style, comfort and electric performance.",
+    },
+    {
+      image: "/images/slider/group-ride.jpg",
+      title: "Ride Together. Ride Electric.",
+      description:
+        "Experience the freedom of electric mobility with BAR.",
+    },
+  ];
+
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  // AUTOMATIC SLIDER
   useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 5000);
+
+    return () => clearInterval(timer);
+  }, [slides.length]);
+
   return (
 
     <div className="min-h-screen flex flex-col" data-stitch-vh="min-h-screen===min-h-screen">
 
-
-      <header className="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
-          <Link href="/" className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bar-black rounded-md p-1">
-            <Image src="/images/brand/bar-logo.png" alt="BAR Electric Vehicles" width={842} height={282} priority className="h-16 w-[172px] sm:w-[215px] object-contain" />
-          </Link>
-
-          <nav aria-label="Primary" className="hidden lg:flex items-center gap-7">
-            <Link href="/" className="font-label text-label-lg text-light-on-surface border-b-2 border-bar-green py-1">Home</Link>
-            <Link href="/products" className="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change">Products</Link>
-            <Link href="/about" className="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change">About Us</Link>
-            <Link href="/technology" className="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change">Technology</Link>
-            <Link href="/sustainability" className="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change">Sustainability</Link>
-            <Link href="/contact" className="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change">Contact</Link>
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <Link href="/book-test-ride" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" className="hidden sm:inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-bar-green text-on-bar-green font-label text-label-lg transition-colors duration-state-change hover:bg-accent-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bar-black focus-visible:ring-offset-2">
-              <span data-design-text-token="label-lg">Book a Test Ride</span>
-            </Link>
-            <button
-              type="button"
-              id="mobile-menu-btn"
-              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-              onClick={() => setMenuOpen((open) => !open)}
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bar-black"
-            >
-              <SymbolIcon name="menu" className="text-[22px]" />
-            </button>
-          </div>
-        </div>
-
-
-        <div id="mobile-menu" className={`${menuOpen ? "block" : "hidden"} lg:hidden border-t border-light-outline-variant bg-light-surface px-4 py-4`}>
-          <nav aria-label="Mobile" className="flex flex-col gap-2">
-            <Link href="/" className="min-h-[44px] px-4 py-2.5 rounded-md bg-accent-tint text-on-accent-container font-label text-label-lg flex items-center">Home</Link>
-            <Link href="/products" className="min-h-[44px] px-4 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-low font-label text-label-lg flex items-center">Products</Link>
-            <Link href="/about" className="min-h-[44px] px-4 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-low font-label text-label-lg flex items-center">About Us</Link>
-            <Link href="/technology" className="min-h-[44px] px-4 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-low font-label text-label-lg flex items-center">Technology</Link>
-            <Link href="/sustainability" className="min-h-[44px] px-4 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-low font-label text-label-lg flex items-center">Sustainability</Link>
-            <Link href="/contact" className="min-h-[44px] px-4 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-low font-label text-label-lg flex items-center">Contact</Link>
-            <Link href="/book-test-ride" className="mt-2 min-h-[44px] px-5 py-3 rounded-full bg-bar-green text-on-bar-green font-label text-label-lg flex items-center justify-center">Book a Test Ride</Link>
-          </nav>
-        </div>
-      </header>
+      
 
       <main className="flex-1">
 
-        <section className="bg-light-surface-low border-b border-light-outline-variant">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-5 flex flex-col gap-6">
-              <span className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface">
-                <span className="w-2 h-2 rounded-full bg-bar-green"></span>
-                BAR Green Energy Pvt. Ltd.
-              </span>
-              <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
-                Drive a Brighter Tomorrow
-              </h1>
-              <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
-                Practical, confident electric scooters engineered for clean urban commutes. Built around quiet efficiency, approachable ergonomics, and everyday reliability.
-              </p>
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Link href="/products" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-dark-gray focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bar-green focus-visible:ring-offset-2">
-                  <span data-design-text-token="label-lg">Explore Our Scooters</span>
-                </Link>
-                <Link href="/book-test-ride" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-full bg-bar-green text-on-bar-green font-label text-label-lg transition-colors duration-state-change hover:bg-accent-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bar-black focus-visible:ring-offset-2">
-                  <span data-design-text-token="label-lg">Book a Test Ride</span>
-                </Link>
-              </div>
-            </div>
+        <section className="relative w-full h-screen min-h-[650px] overflow-hidden">
 
-            <div className="lg:col-span-7">
-              <div className="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface">
-                <Image
-                  src="/images/banners/Home%20Page.png"
-                  alt="BAR electric scooter"
-                  width={1280}
-                  height={720}
-                  priority
-                  className="w-full h-[320px] sm:h-[420px] lg:h-[480px] object-cover"
-                />
+          {/* SLIDES */}
+          {slides.map((slide, index) => (
+            <div
+              key={slide.image}
+              className={`absolute inset-0 transition-opacity duration-1500 ${index === currentSlide
+                ? "opacity-100 z-10"
+                : "opacity-0 z-0"
+                }`}
+            >
+              <Image
+                src={slide.image}
+                alt={slide.title}
+                fill
+                priority={index === 0}
+                className="object-cover"
+              />
+
+              {/* Dark premium overlay */}
+              <div className="absolute inset-0 bg-black/20" />
+
+              {/* CONTENT */}
+              <div className="absolute inset-0 z-20">
+                <div className="max-w-[1400px] mx-auto h-full px-8 lg:px-16 flex items-center">
+
+                  <div className="max-w-[620px] text-white">
+
+                    {/* Badge */}
+                    <div className="inline-flex items-center gap-2 border border-white/40 rounded-full px-5 py-2 mb-6 backdrop-blur-sm">
+                      <span className="text-bar-green text-lg">●</span>
+                      <span className="font-label text-lg">
+                        100% Electric
+                      </span>
+                    </div>
+
+                    {/* Heading */}
+                    <h1 className="text-5xl lg:text-7xl font-bold leading-[1.05] mb-6">
+                      {slide.title}
+                    </h1>
+
+                    {/* Description */}
+                    <p className="text-lg lg:text-xl text-white/85 leading-relaxed mb-9 max-w-[580px]">
+                      {slide.description}
+                    </p>
+
+                    {/* Buttons */}
+                    <div className="flex flex-wrap gap-5">
+
+                      <Link
+                        href="/products"
+                        className="bg-bar-green hover:bg-green-700 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300"
+                      >
+                        Explore Our Scooters →
+                      </Link>
+
+                      <Link
+                        href="/contact"
+                        className="border border-white text-white hover:bg-white hover:text-black px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300"
+                      >
+                        Book a Test Ride
+                      </Link>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
+          ))}
+
+          {/* LEFT ARROW */}
+          <button
+            type="button"
+            aria-label="Previous slide"
+            onClick={() =>
+              setCurrentSlide(
+                (currentSlide - 1 + slides.length) % slides.length
+              )
+            }
+            className="absolute left-3 sm:left-0 lg:left-6 xl:left-10 top-1/2 -translate-y-1/2 z-30 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/20 text-white backdrop-blur-sm transition hover:bg-black/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none">
+              <path d="m15 5-7 7 7 7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          {/* RIGHT ARROW */}
+          <button
+            type="button"
+            aria-label="Next slide"
+            onClick={() =>
+              setCurrentSlide(
+                (currentSlide + 1) % slides.length
+              )
+            }
+            className="absolute right-3 sm:right-0 lg:right-6 xl:right-10 top-1/2 -translate-y-1/2 z-30 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/20 text-white backdrop-blur-sm transition hover:bg-black/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none">
+              <path d="m9 5 7 7-7 7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          {/* DOTS */}
+          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex gap-3">
+
+            {slides.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentSlide(index)}
+                className={`h-3 rounded-full transition-all duration-300 ${index === currentSlide
+                  ? "w-8 bg-white"
+                  : "w-3 bg-white/50"
+                  }`}
+              />
+            ))}
+
           </div>
+
         </section>
 
         <section className="py-16 lg:py-24 bg-light-surface">
