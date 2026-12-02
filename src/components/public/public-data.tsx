@@ -61,7 +61,7 @@ export function ProductCards({ compact = false }: { compact?: boolean }) {
   if (loading) return <p className="col-span-full py-8 text-center text-light-on-surface-variant">Loading available scooters…</p>;
   if (!products.length) return <p className="col-span-full py-8 text-center text-light-on-surface-variant">Our scooter range is being updated. Please check back soon.</p>;
   return <>{products.map((product) => <article key={product.id} className="h-full rounded-xl bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col">
-    <div className={`relative bg-light-surface-low p-5 ${compact ? "h-52" : "h-64"}`}><Image src={product.image_url || "/images/products/stitch-product.png"} alt={`BAR ${product.name} electric scooter`} fill unoptimized sizes={compact ? "25vw" : "33vw"} className="rounded-lg object-contain" /></div>
+    <div className="relative aspect-[3/2] bg-light-surface-low"><Image src={product.image_url || "/images/products/stitch-product.png"} alt={`BAR ${product.name} electric scooter`} fill unoptimized sizes={compact ? "25vw" : "33vw"} className="rounded-lg object-cover" /></div>
     <div className="p-5 flex flex-col flex-1 gap-3"><div><h2 className="font-title text-title-lg text-light-on-surface">{product.name}</h2><p className="font-body text-body-sm text-light-on-surface-variant">{product.model_code}</p></div>
       <p className="font-body text-body-md text-light-on-surface-variant">{product.short_description}</p>
       <div className="grid grid-cols-2 gap-3 pt-3 border-t border-light-outline-variant">
