@@ -111,3 +111,17 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: #fff; color: #0a0a0a; font-family: "Geist", sans-serif; }
+
+@keyframes bar-button-pop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.animate-bar-button-pop {
+  transform-origin: center;
+  animation: bar-button-pop 900ms ease-in-out 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bar-button-pop { animation: none; }
+}

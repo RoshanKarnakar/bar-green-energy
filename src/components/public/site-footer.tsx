@@ -104,7 +104,7 @@ export default function SiteFooter() {
 
             <div className="mt-14 flex flex-col gap-6 border-b border-white/15 pb-7 md:flex-row md:items-center md:justify-between">
               <Link href="/" aria-label="BAR Electric Vehicles home" className="inline-flex w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bar-green">
-                <Image src="/images/brand/bar-logo-dark.png" alt="BAR Electric Vehicles" width={842} height={282} unoptimized className="h-8 w-[112px] object-contain object-left" />
+                <Image src="/images/brand/whitebgfoot.png" alt="BAR Electric Vehicles" width={2164} height={727} unoptimized className="h-8 w-[112px] object-contain object-left" />
               </Link>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-white/50">
                 <Link href="/about" className="hover:text-white">About BAR</Link>

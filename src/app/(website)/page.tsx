@@ -32,6 +32,8 @@ export default function HomePage() {
   ];
 
   const [currentSlide, setCurrentSlide] = useState(0);
+  const exploreMoreButtonRef = useRef<HTMLAnchorElement>(null);
+  const [isExploreMoreButtonVisible, setIsExploreMoreButtonVisible] = useState(false);
   const touchStartX = useRef<number | null>(null);
   const handleSliderTouchStart = (event: TouchEvent<HTMLElement>) => {
     touchStartX.current = event.touches[0]?.clientX ?? null;
@@ -44,9 +46,12 @@ export default function HomePage() {
     setCurrentSlide((current) => (current + (startX > endX ? 1 : -1) + slides.length) % slides.length);
   };
   const { products: showcaseProducts } = usePublicProducts();
-  const showcaseHero = showcaseProducts.find((product) => /stella/i.test(product.name)) ?? showcaseProducts[0];
-  const showcaseCards = showcaseProducts.filter((product) => product.id !== showcaseHero?.id).slice(0, 3);
-  const showcaseBottomCard = showcaseCards[2];
+  const productByModel = (model: string) => showcaseProducts.find((product) => product.name.trim().toLowerCase() === model.toLowerCase());
+  const showcaseHero = productByModel("RENN") ?? showcaseProducts[0];
+  const showcaseCards = [productByModel("Uni-Q"), productByModel("OG")].filter(
+    (product): product is NonNullable<typeof product> => product !== undefined,
+  );
+  const showcaseBottomCard = productByModel("STELLA");
 
   // AUTOMATIC SLIDER
   useEffect(() => {
@@ -56,6 +61,17 @@ export default function HomePage() {
 
     return () => clearInterval(timer);
   }, [slides.length]);
+
+  useEffect(() => {
+    const button = exploreMoreButtonRef.current;
+    if (!button) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsExploreMoreButtonVisible(entry.isIntersecting);
+    }, { threshold: 0.5 });
+    observer.observe(button);
+    return () => observer.disconnect();
+  }, []);
 
   return (
 
@@ -162,7 +178,7 @@ export default function HomePage() {
 
             <article className="relative min-h-[390px] overflow-hidden rounded-[24px] bg-[#202421] sm:min-h-[434px] lg:min-h-[506px]">
               <Image
-                src={showcaseHero && /stella/i.test(showcaseHero.name) ? "/images/home cards/renn shop.png" : showcaseHero?.image_url || "/images/slider/group-ride.jpg"}
+                src={showcaseHero && /renn/i.test(showcaseHero.name) ? "/images/home cards/renn shop.png" : showcaseHero?.image_url || "/images/slider/group-ride.jpg"}
                 alt={showcaseHero ? `${showcaseHero.name} electric scooter` : "BAR electric scooters on a group ride"}
                 fill
                 unoptimized
@@ -181,8 +197,8 @@ export default function HomePage() {
                     <p className="mb-5 text-base font-medium sm:text-lg">Explore the BAR range and find your ride.</p>
                   )}
                   <div className="flex flex-wrap gap-3">
-                    <Link href={`/book-test-ride${showcaseHero ? `?model=${encodeURIComponent(showcaseHero.name)}` : ""}`} className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 py-3 font-semibold text-[#171717] transition hover:bg-white/85">Book a test ride</Link>
-                    <Link href={showcaseHero ? `/products/${showcaseHero.slug}` : "/products"} className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#171717] px-7 py-3 font-semibold text-white transition hover:bg-black">Explore {showcaseHero?.name ?? "scooters"}</Link>
+                    <Link href={`/book-test-ride${showcaseHero ? `?model=${encodeURIComponent(showcaseHero.name)}` : ""}`} className="inline-flex min-h-12 items-center justify-center rounded-full border border-black bg-white px-7 py-3 font-semibold text-[#171717] transition hover:bg-white/85">Book a test ride</Link>
+                    <Link href={showcaseHero ? `/products/${showcaseHero.slug}` : "/products"} className="inline-flex min-h-12 items-center justify-center rounded-full border-[1.2px] border-white bg-[#171717] px-7 py-3 font-semibold text-white transition hover:bg-black">Explore {showcaseHero?.name ?? "scooters"}</Link>
                   </div>
                 </div>
               </div>
@@ -194,15 +210,15 @@ export default function HomePage() {
                   <Image src={index === 0 ? "/images/home cards/student.png" : "/images/home cards/school.png"} alt={`${product.name} electric scooter`} fill unoptimized sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/5 to-black/75" />
                   <div className="absolute inset-0 flex flex-col items-center justify-between p-6 text-center text-white sm:p-8 lg:p-10">
-                    <div className="max-w-lg">
+                    <div className={`max-w-lg ${["og", "uni-q"].includes(product.name.trim().toLowerCase()) ? "self-start text-left" : ""}`}>
                       <h3 className="font-headline text-3xl font-semibold sm:text-4xl">{product.name}</h3>
                       <p className="mt-2 inline-flex max-w-full rounded-full bg-white/80 px-4 py-2 text-sm text-[#171717] backdrop-blur-sm">{product.model_code}</p>
                     </div>
                     <div>
-                      {product.price_display === "show" && product.price_amount != null ? <p className="mb-5 text-lg font-medium">Starting at ₹{Number(product.price_amount).toLocaleString("en-IN")}</p> : product.price_display === "enquire" ? <p className="mb-5 text-lg font-medium">Contact us for pricing</p> : null}
+                      {product.price_display === "show" && product.price_amount != null && <p className="mb-5 text-lg font-medium">Starting at ₹{Number(product.price_amount).toLocaleString("en-IN")}</p>}
                       <div className="flex flex-wrap justify-center gap-3">
-                        <Link href={`/book-test-ride?model=${encodeURIComponent(product.name)}`} className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 py-3 font-semibold text-[#171717] transition hover:bg-white/85">Test ride</Link>
-                        <Link href={`/products/${product.slug}`} className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#171717] px-7 py-3 font-semibold text-white transition hover:bg-black">Explore {product.name}</Link>
+                        <Link href={`/book-test-ride?model=${encodeURIComponent(product.name)}`} className="inline-flex min-h-12 items-center justify-center rounded-full border border-black bg-white px-7 py-3 font-semibold text-[#171717] transition hover:bg-white/85">Test ride</Link>
+                        <Link href={`/products/${product.slug}`} className="inline-flex min-h-12 items-center justify-center rounded-full border-[1.2px] border-white bg-[#171717] px-7 py-3 font-semibold text-white transition hover:bg-black">Explore {product.name}</Link>
                       </div>
                     </div>
                   </div>
@@ -221,36 +237,16 @@ export default function HomePage() {
                 <div>
                   {showcaseBottomCard.price_display === "show" && showcaseBottomCard.price_amount != null && <p className="mb-5 text-lg font-medium sm:text-xl">Starting at ₹{Number(showcaseBottomCard.price_amount).toLocaleString("en-IN")}</p>}
                   <div className="flex flex-wrap gap-3">
-                    <Link href={`/book-test-ride?model=${encodeURIComponent(showcaseBottomCard.name)}`} className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 py-3 font-semibold text-[#171717] transition hover:bg-white/85">Test ride</Link>
-                    <Link href={`/products/${showcaseBottomCard.slug}`} className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#171717] px-7 py-3 font-semibold text-white transition hover:bg-black">Explore {showcaseBottomCard.name}</Link>
+                    <Link href={`/book-test-ride?model=${encodeURIComponent(showcaseBottomCard.name)}`} className="inline-flex min-h-12 items-center justify-center rounded-full border border-black bg-white px-7 py-3 font-semibold text-[#171717] transition hover:bg-white/85">Test ride</Link>
+                    <Link href={`/products/${showcaseBottomCard.slug}`} className="inline-flex min-h-12 items-center justify-center rounded-full border-[1.2px] border-white bg-[#171717] px-7 py-3 font-semibold text-white transition hover:bg-black">Explore {showcaseBottomCard.name}</Link>
                   </div>
                 </div>
               </div>
             </article>}
-          </div>
-        </section>
-
-        <section className="bg-[#f6f6f4] py-16 sm:py-20 lg:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 className="mb-14 text-center font-headline font-medium text-[27px] leading-tight text-light-on-surface sm:mb-16 lg:text-[41px]">Keep exploring</h2>
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-              {[
-                { title: "Explore our scooter range", description: "Find a BAR electric scooter that fits your everyday rides.", link: "/products", action: "View scooters", Icon: Bike },
-                { title: "Plan your test ride", description: "Choose a model and experience BAR electric mobility for yourself.", link: "/book-test-ride", action: "Book a test ride", Icon: BookOpen },
-                { title: "Find a BAR showroom", description: "Talk with our team about models, availability, and local support.", link: "/contact", action: "Get in touch", Icon: MapPin },
-                { title: "Discover our technology", description: "Learn about the battery, charging, and engineering behind our scooters.", link: "/technology", action: "Explore technology", Icon: BatteryCharging },
-              ].map(({ title, description, link, action, Icon }) => (
-                <article key={title} className="group flex min-h-[340px] flex-col rounded-[24px] bg-white p-7 transition duration-500 hover:-translate-y-1 hover:shadow-xl focus-within:-translate-y-1 focus-within:shadow-xl sm:min-h-[376px] sm:p-9">
-                  <Icon aria-hidden="true" className="h-7 w-7 shrink-0 text-light-on-surface" strokeWidth={1.7} />
-                  <div className="mt-auto transform-gpu transition-transform duration-500 ease-out group-hover:-translate-y-8 group-focus-within:-translate-y-8 [@media(hover:none)]:-translate-y-8">
-                    <h3 className="max-w-[15rem] font-headline text-xl font-medium leading-snug text-light-on-surface sm:text-2xl">{title}</h3>
-                    <p className="mt-4 text-base leading-relaxed text-light-on-surface-variant">{description}</p>
-                    <Link href={link} className="mt-4 inline-flex max-h-0 -translate-y-2 items-center gap-2 overflow-hidden text-base font-medium text-light-on-surface opacity-0 underline decoration-light-on-surface/40 underline-offset-4 transition-all duration-300 group-hover:max-h-12 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:max-h-12 group-focus-within:translate-y-0 group-focus-within:opacity-100 [@media(hover:none)]:max-h-12 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
-                      {action}<SymbolIcon name="arrow_forward" className="text-[18px]" />
-                    </Link>
-                  </div>
-                </article>
-              ))}
+            <div className="mt-12 flex justify-center">
+              <Link ref={exploreMoreButtonRef} href="/products" className={`${isExploreMoreButtonVisible ? "animate-bar-button-pop" : ""} inline-flex min-h-[72px] items-center justify-center gap-3 rounded-full bg-bar-green px-12 py-4 text-2xl font-semibold text-on-bar-green transition-colors hover:bg-accent-container`}>
+                Explore More Bikes<SymbolIcon name="arrow_forward" className="text-[30px]" />
+              </Link>
             </div>
           </div>
         </section>
@@ -286,47 +282,47 @@ export default function HomePage() {
           </div>
         </section>
 
-
-        <section className="py-16 lg:py-24 bg-dark-surface text-dark-on-surface">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 flex flex-col gap-5">
-              <span className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-dark-surface-high border border-dark-outline-variant font-label text-label-sm text-bar-green">
-                Sustainability Commitment
-              </span>
-              <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance">
-                Build for Brighter Tomorrow.
-              </h2>
-              <p className="font-body text-body-lg text-dark-on-surface-variant max-w-prose">
-                We are building a practical electric mobility range for everyday journeys. Explore our scooters and learn more about the choices behind cleaner travel.
-              </p>
-              <div>
-                <Link href="/sustainability" className="inline-flex items-center gap-2 font-label text-label-lg text-bar-green hover:underline">
-                  <span>Read our sustainability approach</span>
-                  <SymbolIcon name="arrow_forward" className="text-[20px]" />
-                </Link>
-              </div>
+        <section className="bg-[#f6f6f4] py-16 sm:py-20 lg:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="mb-14 text-center font-headline font-medium text-[27px] leading-tight text-light-on-surface sm:mb-16 lg:text-[41px]">Keep exploring</h2>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+              {[
+                { title: "Explore our scooter range", description: "Find a BAR electric scooter that fits your everyday rides.", link: "/products", action: "View scooters", Icon: Bike },
+                { title: "Plan your test ride", description: "Choose a model and experience BAR electric mobility for yourself.", link: "/book-test-ride", action: "Book a test ride", Icon: BookOpen },
+                { title: "Find a BAR showroom", description: "Talk with our team about models, availability, and local support.", link: "/contact", action: "Get in touch", Icon: MapPin },
+                { title: "Discover our technology", description: "Learn about the battery, charging, and engineering behind our scooters.", link: "/technology", action: "Explore technology", Icon: BatteryCharging },
+              ].map(({ title, description, link, action, Icon }) => (
+                <article key={title} className="group flex min-h-[340px] flex-col rounded-[24px] bg-white p-7 transition duration-500 hover:-translate-y-1 hover:shadow-xl focus-within:-translate-y-1 focus-within:shadow-xl sm:min-h-[376px] sm:p-9">
+                  <Icon aria-hidden="true" className="h-7 w-7 shrink-0 text-light-on-surface" strokeWidth={1.7} />
+                  <div className="mt-auto transform-gpu transition-transform duration-500 ease-out group-hover:-translate-y-8 group-focus-within:-translate-y-8 [@media(hover:none)]:-translate-y-8">
+                    <h3 className="max-w-[15rem] font-headline text-xl font-medium leading-snug text-light-on-surface sm:text-2xl">{title}</h3>
+                    <p className="mt-4 text-base leading-relaxed text-light-on-surface-variant">{description}</p>
+                    <Link href={link} className="mt-4 inline-flex max-h-0 -translate-y-2 items-center gap-2 overflow-hidden text-base font-medium text-light-on-surface opacity-0 underline decoration-light-on-surface/40 underline-offset-4 transition-all duration-300 group-hover:max-h-12 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:max-h-12 group-focus-within:translate-y-0 group-focus-within:opacity-100 [@media(hover:none)]:max-h-12 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
+                      {action}<SymbolIcon name="arrow_forward" className="text-[18px]" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
             </div>
+          </div>
+        </section>
 
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant p-6 flex flex-col gap-2">
-                <span className="font-mono text-headline-lg text-bar-green tabular-nums">Electric</span>
-                <span className="font-title text-title-md text-dark-on-surface">No tailpipe emissions</span>
-                <span className="font-body text-body-sm text-dark-on-surface-variant">Electric travel for everyday journeys</span>
+
+        <section className="bg-[#f6f6f4] py-16 sm:py-20 lg:py-24">
+          <div className="mx-auto max-w-[964px] px-4 sm:px-6 lg:px-8">
+            <h2 className="mb-10 text-center font-headline font-medium text-[27px] leading-tight text-light-on-surface sm:mb-12 lg:text-[41px]">Our Happy Customers</h2>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div className="relative aspect-[8/9] overflow-hidden rounded-[28px] border border-bar-green bg-light-surface-low">
+                <Image src="/images/home cards/handover1.jpg" alt="BAR electric scooter handover to a customer" fill unoptimized sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
               </div>
-              <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant p-6 flex flex-col gap-2">
-                <span className="font-mono text-headline-lg text-bar-green tabular-nums">Designed</span>
-                <span className="font-title text-title-md text-dark-on-surface">For daily commutes</span>
-                <span className="font-body text-body-sm text-dark-on-surface-variant">Practical mobility, made electric</span>
+              <div className="relative aspect-[8/9] overflow-hidden rounded-[28px] border border-bar-green bg-light-surface-low">
+                <Image src="/images/home cards/handover2.jpg" alt="BAR electric scooter handover to a customer" fill unoptimized sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
               </div>
-              <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant p-6 flex flex-col gap-2">
-                <span className="font-mono text-headline-lg text-bar-green tabular-nums">Thoughtful</span>
-                <span className="font-title text-title-md text-dark-on-surface">Ownership experience</span>
-                <span className="font-body text-body-sm text-dark-on-surface-variant">Learn about our sustainability approach</span>
+              <div className="relative aspect-[8/9] overflow-hidden rounded-[28px] border border-bar-green bg-light-surface-low">
+                <Image src="/images/home cards/handover3.jpg" alt="BAR electric scooter handover to a customer" fill unoptimized sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
               </div>
-              <div className="rounded-xl bg-dark-surface-container border border-dark-outline-variant p-6 flex flex-col gap-2">
-                <span className="font-mono text-headline-lg text-bar-green tabular-nums">Local</span>
-                <span className="font-title text-title-md text-dark-on-surface">Service support</span>
-                <span className="font-body text-body-sm text-dark-on-surface-variant">Contact our team for current service information</span>
+              <div className="relative aspect-[8/9] overflow-hidden rounded-[28px] border border-bar-green bg-light-surface-low">
+                <Image src="/images/home cards/handover4.jpg" alt="BAR electric scooter handover to a customer" fill unoptimized sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
               </div>
             </div>
           </div>
