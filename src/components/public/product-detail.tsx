@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ChevronRight, ShieldCheck } from "lucide-react";
 import { SymbolIcon } from "@/components/ui/symbol-icon";
-import { PublicContactDetails, FooterProductLinks, usePublicProducts } from "@/components/public/public-data";
+import { usePublicProducts } from "@/components/public/public-data";
 
 function colorInfo(value: string) {
   try {
@@ -53,7 +53,7 @@ export default function ProductDetail({ slug }: { slug: string }) {
   ].filter(([, value]) => value);
 
   return <div className="min-h-screen bg-light-surface text-light-on-surface">
-    
+
 
     <div className="border-b border-light-outline-variant bg-light-surface-low"><div className="mx-auto flex max-w-7xl items-center gap-2 px-4 py-3 text-sm text-light-on-surface-variant sm:px-6 lg:px-8"><Link href="/products" className="hover:text-light-on-surface">Products</Link><ChevronRight size={15} /><span aria-current="page" className="font-medium text-light-on-surface">{product.name}</span></div></div>
 
@@ -75,51 +75,13 @@ export default function ProductDetail({ slug }: { slug: string }) {
         </div>
       </div></section>
 
-      <section className="border-y border-light-outline-variant bg-light-surface-low py-12 sm:py-16"><div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8"><div className="lg:col-span-7"><p className="font-label text-label-sm uppercase tracking-[0.16em] text-bar-green">Specifications</p><h2 className="mt-2 font-headline text-2xl font-semibold sm:text-3xl">{product.name} details</h2>{specifications.length ? <div className="mt-6 overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface"><dl>{specifications.map(([label, value], index) => <div key={label} className={`grid grid-cols-2 gap-4 px-5 py-4 ${index ? "border-t border-light-outline-variant" : ""}`}><dt className="text-sm text-light-on-surface-variant sm:text-base">{label}</dt><dd className="text-sm font-medium sm:text-base">{value}</dd></div>)}</dl></div> : <p className="mt-5 rounded-xl border border-light-outline-variant bg-light-surface p-5 text-light-on-surface-variant">Detailed specifications are being updated. Contact our team for current product information.</p>}</div>
-        <aside className="flex flex-col gap-4 lg:col-span-5"><div className="rounded-xl border border-light-outline-variant bg-light-surface p-6"><div className="flex items-center gap-2"><ShieldCheck size={19} className="text-bar-green"/><h3 className="font-title text-title-lg">Warranty &amp; support</h3></div><p className="mt-3 text-sm leading-6 text-light-on-surface-variant">For current warranty terms, service availability, and ownership support for {product.name}, please contact the BAR team.</p><Link href="/contact" className="mt-4 inline-flex items-center gap-1 font-medium text-bar-black underline decoration-bar-green decoration-2 underline-offset-4">Contact BAR <ChevronRight size={16}/></Link></div>
+      <section className="border-y border-light-outline-variant bg-light-surface-low py-12 sm:py-16"><div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div className="lg:col-span-7">
+          <p className="font-label text-label-sm uppercase tracking-[0.16em] text-bar-green">Specifications</p>
+          <h2 className="mt-2 font-headline text-2xl font-semibold sm:text-3xl">{product.name} details</h2>{specifications.length ? <div className="mt-6 overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface"><dl>{specifications.map(([label, value], index) => <div key={label} className={`grid grid-cols-2 gap-4 px-5 py-4 ${index ? "border-t border-light-outline-variant" : ""}`}><dt className="text-sm text-light-on-surface-variant sm:text-base">{label}</dt><dd className="text-sm font-medium sm:text-base">{value}</dd></div>)}</dl></div> : <p className="mt-5 rounded-xl border border-light-outline-variant bg-light-surface p-5 text-light-on-surface-variant">Detailed specifications are being updated. Contact our team for current product information.</p>}</div>
+        <aside className="flex flex-col gap-4 lg:col-span-5"><div className="rounded-xl border border-light-outline-variant bg-light-surface p-6"><div className="flex items-center gap-2"><ShieldCheck size={19} className="text-bar-green" /><h3 className="font-title text-title-lg">Warranty &amp; support</h3></div><p className="mt-3 text-sm leading-6 text-light-on-surface-variant">For current warranty terms, service availability, and ownership support for {product.name}, please contact the BAR team.</p><Link href="/contact" className="mt-4 inline-flex items-center gap-1 font-medium text-bar-black underline decoration-bar-green decoration-2 underline-offset-4">Contact BAR <ChevronRight size={16} /></Link></div>
           <div className="rounded-xl border border-light-outline-variant bg-light-surface p-6"><h3 className="font-title text-title-lg">Frequently asked questions</h3><details className="group mt-3 border-b border-light-outline-variant py-3"><summary className="cursor-pointer font-medium">Can I book a test ride?</summary><p className="pt-3 text-sm leading-6 text-light-on-surface-variant">Yes. Send a preferred location and time through the booking form and the team will confirm availability.</p></details><details className="group border-b border-light-outline-variant py-3"><summary className="cursor-pointer font-medium">How can I confirm a specification?</summary><p className="pt-3 text-sm leading-6 text-light-on-surface-variant">Specifications shown here are the details currently published for this model. Contact the team if you need more information.</p></details><details className="group py-3"><summary className="cursor-pointer font-medium">Are all listed colors available at every showroom?</summary><p className="pt-3 text-sm leading-6 text-light-on-surface-variant">Color availability can vary. Please ask the team about your preferred color and location.</p></details></div>
         </aside></div></section>
     </main>
-
-    <footer className="bg-dark-surface text-dark-on-surface border-t border-dark-outline-variant">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-        <div className="lg:col-span-4 flex flex-col gap-4">
-          <div className="inline-flex w-fit">
-            <Image src="/images/brand/bar-logo-dark.png" alt="BAR Electric Vehicles" width={842} height={282} unoptimized className="h-20 w-[220px] object-contain" />
-          </div>
-          <p className="font-body text-body-md text-dark-on-surface-variant">Build for Brighter Tomorrow.</p>
-          <p className="font-body text-body-sm text-dark-on-surface-variant">Discover the BAR range, find a showroom, or request a test ride.</p>
-        </div>
-        <div className="lg:col-span-2 flex flex-col gap-3">
-          <h3 className="font-label text-label-lg text-dark-on-surface">Scooters</h3>
-          <ul className="flex flex-col gap-2 font-body text-body-sm text-dark-on-surface-variant">
-            <FooterProductLinks />
-          </ul>
-        </div>
-        <div className="lg:col-span-3 flex flex-col gap-3">
-          <h3 className="font-label text-label-lg text-dark-on-surface">Company</h3>
-          <ul className="flex flex-col gap-2 font-body text-body-sm text-dark-on-surface-variant">
-            <li><Link href="/about" className="hover:text-bar-green">About Us</Link></li>
-            <li><Link href="/technology" className="hover:text-bar-green">Technology</Link></li>
-            <li><Link href="/sustainability" className="hover:text-bar-green">Sustainability</Link></li>
-            <li><Link href="/contact" className="hover:text-bar-green">Contact</Link></li>
-          </ul>
-        </div>
-        <div className="lg:col-span-3 flex flex-col gap-3">
-          <h3 className="font-label text-label-lg text-dark-on-surface">Get in Touch</h3>
-          <ul className="flex flex-col gap-2 font-body text-body-sm text-dark-on-surface-variant">
-            <li><PublicContactDetails /></li>
-            <li className="pt-2"><Link href="/book-test-ride" className="inline-flex items-center gap-1.5 text-bar-green font-label text-label-lg hover:underline">Book a Test Ride <SymbolIcon name="arrow_forward" className="text-[18px]" /></Link></li>
-            <li><Link href="/admin/login" className="text-dark-on-surface-variant hover:text-dark-on-surface">Staff Admin Portal</Link></li>
-          </ul>
-        </div>
-      </div>
-      <div className="border-t border-dark-outline-variant py-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-dark-on-surface-variant">
-          <span>© 2026 BAR Green Energy Pvt. Ltd. All rights reserved.</span>
-          <span>Electric mobility for a brighter tomorrow.</span>
-        </div>
-      </div>
-    </footer>
   </div>;
 }

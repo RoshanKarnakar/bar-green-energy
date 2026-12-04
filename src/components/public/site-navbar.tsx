@@ -22,7 +22,7 @@ export default function SiteNavbar() {
 
   return (
     <header className="fixed top-0 left-0 w-full z-40 bg-transparent border-0 px-5 pt-5">
-        <div className="max-w-[1500px] mx-auto h-[58px] rounded-[12px] bg-white/75 backdrop-blur-xl border border-white/20 shadow-[0_8px_30px_rgba(0,0,0,0.08)]">
+        <div className="max-w-[1500px] mx-auto h-[58px] rounded-[12px] bg-white backdrop-blur-xl border border-light-outline-variant shadow-[0_8px_30px_rgba(0,0,0,0.08)]">
 
           <div className="h-full px-8 flex items-center">
 

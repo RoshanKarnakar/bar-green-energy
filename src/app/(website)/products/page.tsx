@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { SymbolIcon } from "@/components/ui/symbol-icon";
-import { ProductCards, PublicContactDetails, FooterProductLinks } from "@/components/public/public-data";
+import { ProductCards } from "@/components/public/public-data";
 
 import Image from "next/image";
 
@@ -51,48 +51,6 @@ export default function ProductsPage() {
           </div>
         </section>
       </main>
-
-
-      <footer className="bg-dark-surface text-dark-on-surface border-t border-dark-outline-variant">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-4 flex flex-col gap-4">
-            <div className="inline-flex w-fit">
-              <Image src="/images/brand/bar-logo-dark.png" alt="BAR Electric Vehicles" width={842} height={282} unoptimized className="h-20 w-[220px] object-contain" />
-            </div>
-            <p className="font-body text-body-md text-dark-on-surface-variant">Build for Brighter Tomorrow.</p>
-            <p className="font-body text-body-sm text-dark-on-surface-variant">Discover the BAR range, find a showroom, or request a test ride.</p>
-          </div>
-          <div className="lg:col-span-2 flex flex-col gap-3">
-            <h3 className="font-label text-label-lg text-dark-on-surface">Scooters</h3>
-            <ul className="flex flex-col gap-2 font-body text-body-sm text-dark-on-surface-variant">
-              <FooterProductLinks />
-            </ul>
-          </div>
-          <div className="lg:col-span-3 flex flex-col gap-3">
-            <h3 className="font-label text-label-lg text-dark-on-surface">Company</h3>
-            <ul className="flex flex-col gap-2 font-body text-body-sm text-dark-on-surface-variant">
-              <li><Link href="/about" className="hover:text-bar-green">About Us</Link></li>
-              <li><Link href="/technology" className="hover:text-bar-green">Technology</Link></li>
-              <li><Link href="/sustainability" className="hover:text-bar-green">Sustainability</Link></li>
-              <li><Link href="/contact" className="hover:text-bar-green">Contact</Link></li>
-            </ul>
-          </div>
-          <div className="lg:col-span-3 flex flex-col gap-3">
-            <h3 className="font-label text-label-lg text-dark-on-surface">Get in Touch</h3>
-            <ul className="flex flex-col gap-2 font-body text-body-sm text-dark-on-surface-variant">
-              <li><PublicContactDetails /></li>
-              <li className="pt-2"><Link href="/book-test-ride" className="inline-flex items-center gap-1.5 text-bar-green font-label text-label-lg hover:underline">Book a Test Ride <SymbolIcon name="arrow_forward" className="text-[18px]" /></Link></li>
-              <li><Link href="/admin/login" className="text-dark-on-surface-variant hover:text-dark-on-surface">Staff Admin Portal</Link></li>
-            </ul>
-          </div>
-        </div>
-        <div className="border-t border-dark-outline-variant py-6">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-dark-on-surface-variant">
-            <span>© 2026 BAR Green Energy Pvt. Ltd. All rights reserved.</span>
-            <span>Electric mobility for a brighter tomorrow.</span>
-          </div>
-        </div>
-      </footer>
     </div>
 
 
